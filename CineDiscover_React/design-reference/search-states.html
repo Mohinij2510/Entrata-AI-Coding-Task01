@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CineDiscover - Search Results</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed": "#ffddb8",
+                        "primary-fixed": "#e1e0ff",
+                        "primary-container": "#8083ff",
+                        "tertiary": "#ffb783",
+                        "outline": "#908fa0",
+                        "error": "#ffb4ab",
+                        "tertiary-fixed-dim": "#ffb783",
+                        "primary": "#c0c1ff",
+                        "tertiary-container": "#d97721",
+                        "surface-container-lowest": "#010f1f",
+                        "primary-fixed-dim": "#c0c1ff",
+                        "surface": "#051424",
+                        "on-primary-fixed-variant": "#2f2ebe",
+                        "on-surface": "#d4e4fa",
+                        "surface-container-high": "#1c2b3c",
+                        "surface-tint": "#c0c1ff",
+                        "on-primary": "#1000a9",
+                        "secondary-fixed-dim": "#ffb95f",
+                        "on-tertiary-fixed": "#301400",
+                        "on-secondary": "#472a00",
+                        "on-primary-fixed": "#07006c",
+                        "error-container": "#93000a",
+                        "surface-dim": "#051424",
+                        "on-surface-variant": "#c7c4d7",
+                        "on-tertiary-fixed-variant": "#703700",
+                        "on-secondary-fixed-variant": "#653e00",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary-container": "#452000",
+                        "on-error": "#690005",
+                        "inverse-on-surface": "#233143",
+                        "surface-container": "#122131",
+                        "secondary-container": "#ee9800",
+                        "on-background": "#d4e4fa",
+                        "on-secondary-container": "#5b3800",
+                        "secondary": "#ffb95f",
+                        "inverse-surface": "#d4e4fa",
+                        "on-secondary-fixed": "#2a1700",
+                        "on-tertiary": "#4f2500",
+                        "outline-variant": "#464554",
+                        "surface-bright": "#2c3a4c",
+                        "surface-container-low": "#0d1c2d",
+                        "tertiary-fixed": "#ffdcc5",
+                        "surface-container-highest": "#273647",
+                        "background": "#051424",
+                        "on-primary-container": "#0d0096",
+                        "inverse-primary": "#494bd6",
+                        "surface-variant": "#273647"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "32px",
+                        "margin-mobile": "20px",
+                        "gutter": "24px",
+                        "stack-sm": "8px",
+                        "margin-desktop": "64px",
+                        "stack-md": "16px",
+                        "container-max": "1440px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "display-lg-mobile": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "800" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #0F172A;
+            color: #d4e4fa;
+        }
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .card-inner-border {
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+        }
+        .pb-safe {
+            padding-bottom: env(safe-area-inset-bottom, 16px);
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen pb-24 md:pb-0">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop h-20 bg-surface/80 backdrop-blur-xl border-b border-white/10 shadow-2xl">
+<div class="flex items-center gap-4">
+<button class="text-primary hover:text-primary transition-colors duration-300">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">movie_filter</span>
+</button>
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg tracking-tighter text-primary dark:text-primary">CineDiscover</h1>
+</div>
+<!-- Search Bar (Mobile Inline) -->
+<div class="hidden md:flex flex-1 max-w-md mx-8 relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline-variant">search</span>
+<input class="w-full bg-surface-container-high border border-outline-variant/30 text-on-surface rounded-full py-2 pl-10 pr-4 focus:outline-none focus:border-primary transition-colors font-body-md text-body-md" placeholder="Search movies, genres..." type="text" value="Inception"/>
+</div>
+<div class="flex items-center">
+<button class="flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-high border border-outline-variant/30 hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-primary">person</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="pt-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<!-- Mobile Search Bar (Visible only on mobile) -->
+<div class="md:hidden mb-stack-lg relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline-variant">search</span>
+<input class="w-full bg-surface-container-high border border-outline-variant/30 text-on-surface rounded-full py-3 pl-10 pr-10 focus:outline-none focus:border-primary transition-colors font-body-md text-body-md" placeholder="Search movies..." type="text" value="Inception"/>
+<button class="absolute right-3 top-1/2 -translate-y-1/2 text-outline-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Results Metadata -->
+<div class="mb-stack-lg">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-2">Results for "Inception"</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">12 movies found</p>
+</div>
+<!-- Movie Grid -->
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-gutter">
+<!-- Card 1: Inception -->
+<article class="bg-[#1E293B] rounded-lg overflow-hidden card-inner-border cursor-pointer group transition-transform duration-300 hover:scale-[1.05] hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)] flex flex-col h-full">
+<div class="relative w-full aspect-[2/3]">
+<img alt="Inception Poster" class="w-full h-full object-cover" data-alt="Cinematic movie poster for a sci-fi thriller featuring a man walking in a dreamscape of bending city architecture. The lighting is moody and dramatic with cool blue and deep grey tones, creating a highly professional, modern glassmorphism aesthetic suitable for a premium dark mode digital theater UI." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4GsnyRsqUbdoSQ8DH_vF2FWmC6Gp8WqsvrHMp4IXHff0pILtsQT7fEj-1zgwcAJ-oThMbFckDs_6jzbYXkQMbot17twn1H22TY2trKDFpZxWrVRHzyJF-vFwnRO9MVDNNCcXXjunpeh5tI4VAr93Klj13vX2RiSv1lLxJiT1o0-4clbi3B3HU7r4fw79exE8iFtOyByVYnypBq4aY_4VVB9Eac4PdjDGbBqyONprIrjwNnuy2BhUimg"/>
+<div class="absolute top-2 right-2 bg-black/40 backdrop-blur-md rounded px-2 py-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[#F59E0B] text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm text-white">8.8</span>
+</div>
+</div>
+<div class="p-3 flex-grow flex flex-col justify-between">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface line-clamp-1 mb-1 group-hover:text-primary transition-colors">Inception</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-2">2010 • Sci-Fi, Thriller</p>
+</div>
+<p class="font-label-md text-label-md text-on-surface-variant line-clamp-2 mt-2 hidden md:block">A thief who steals corporate secrets through the use of dream-sharing technology is given the inverse task of planting an idea into the mind of a C.E.O.</p>
+</div>
+</article>
+<!-- Card 2: Interstellar -->
+<article class="bg-[#1E293B] rounded-lg overflow-hidden card-inner-border cursor-pointer group transition-transform duration-300 hover:scale-[1.05] hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)] flex flex-col h-full">
+<div class="relative w-full aspect-[2/3]">
+<img alt="Interstellar Poster" class="w-full h-full object-cover" data-alt="Cinematic movie poster for a space exploration epic showing an astronaut standing on a desolate alien planet with a massive black hole in the starry sky above. Deep blacks, bright starlight, and subtle neon indigo accents fit a premium dark minimalist glassmorphism interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzCWMVj6Ibi3fCa7pQxEdF3rFeQZOSb0VYEB2pRE9ui03xmgiBK5dEYkHUrCIZXS2AoByJxzory-uq2RGNwZBBHfm-A19_60AUsT90Do5SB-AF0ZlwqhtgrO-lYbicJZuzct80_KLB8rC_YEDmodTZ6yNwRRvl23TBmuctn3OnYlb2YcmC95eqZZvtRunf0FOgXWesbs4ZJSJDbGQ97OLsvdkMlT82TwJxDDzbKkjF78JzMMfRLpvUuQ"/>
+<div class="absolute top-2 right-2 bg-black/40 backdrop-blur-md rounded px-2 py-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[#F59E0B] text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm text-white">8.6</span>
+</div>
+</div>
+<div class="p-3 flex-grow flex flex-col justify-between">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface line-clamp-1 mb-1 group-hover:text-primary transition-colors">Interstellar</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-2">2014 • Adventure, Sci-Fi</p>
+</div>
+</div>
+</article>
+<!-- Card 3: The Matrix -->
+<article class="bg-[#1E293B] rounded-lg overflow-hidden card-inner-border cursor-pointer group transition-transform duration-300 hover:scale-[1.05] hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)] flex flex-col h-full">
+<div class="relative w-full aspect-[2/3]">
+<img alt="The Matrix Poster" class="w-full h-full object-cover" data-alt="Cinematic movie poster featuring a hacker in a black trench coat dodging glowing green digital rain. The scene is illuminated by harsh, high-contrast neon green light against deep black shadows, perfectly aligning with a sleek, dark mode glassmorphism digital UI aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7kr7lws5vtLwEEHQs8WsPG8CWcXxKKknJnBuPav9Hv5G_DqfgemceM6JHFtOn1hLOAm5RhflmtBBA6soAexieu8rS0-i_6Nq2nVzVHHGXRJ6729FktjcUXZVVcVKG6-2sWCKtiwkVC79Cc7L_L3H8Y_tITBqAtg9My5e6CQ-0rinGuUI7f_pb9ZcGR4IC4ySBHB81o5igoqve0IVI2aMgsN16KxitQXhzkX0Mb0R5K9mNvTbiOvpytQ"/>
+<div class="absolute top-2 right-2 bg-black/40 backdrop-blur-md rounded px-2 py-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[#F59E0B] text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm text-white">8.7</span>
+</div>
+</div>
+<div class="p-3 flex-grow flex flex-col justify-between">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface line-clamp-1 mb-1 group-hover:text-primary transition-colors">The Matrix</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-2">1999 • Action, Sci-Fi</p>
+</div>
+</div>
+</article>
+<!-- Card 4: Tenet -->
+<article class="bg-[#1E293B] rounded-lg overflow-hidden card-inner-border cursor-pointer group transition-transform duration-300 hover:scale-[1.05] hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)] flex flex-col h-full">
+<div class="relative w-full aspect-[2/3]">
+<img alt="Tenet Poster" class="w-full h-full object-cover" data-alt="Cinematic movie poster showing an operative in a sleek grey suit walking forward while a reversed explosion erupts behind him. The color palette features stark contrasts of warm orange fire against cool slate greys and deep blacks, matching a high-end cinematic UI design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqR2WOFTpzTtTTBOB6mLPtd76Na5zYWoON2lcwYsDTUcXV9_Kgw3i3DgLZ99GbCc4e3T5UNXGgKyiC1xHQX_vzG38h863FOOZjy891TWXMrmvpe0bSee54f_HscCq9A4e_qXUgMT-P-DUsfdWRGI942bTBsXtJwEFLKZEph0Qr7FC6hN-ms5-Hov3R3io8wICYWRV0rHfffK69qen35idmRzu73Qx1uct8m8owQGIjnueln5D1ttEcdw"/>
+<div class="absolute top-2 right-2 bg-black/40 backdrop-blur-md rounded px-2 py-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[#F59E0B] text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm text-white">7.3</span>
+</div>
+</div>
+<div class="p-3 flex-grow flex flex-col justify-between">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface line-clamp-1 mb-1 group-hover:text-primary transition-colors">Tenet</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-2">2020 • Action, Sci-Fi</p>
+</div>
+</div>
+</article>
+</div>
+<!-- Load More Button -->
+<div class="mt-stack-lg flex justify-center mb-stack-lg">
+<button class="px-8 py-3 rounded-full border border-[#334155] text-on-surface font-label-md text-label-md hover:bg-primary-container hover:text-on-primary-container hover:border-primary transition-colors duration-300">
+                Load More
+            </button>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center h-16 md:hidden pb-safe bg-surface-container/90 backdrop-blur-md border-t border-outline-variant shadow-2xl rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-white/5 w-full h-full transition-colors" href="#">
+<span class="material-symbols-outlined mb-1">explore</span>
+<span class="font-label-sm text-label-sm">Discover</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-white/5 w-full h-full transition-colors" href="#">
+<span class="material-symbols-outlined mb-1">trending_up</span>
+<span class="font-label-sm text-label-sm">Popular</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary font-bold bg-primary-container/20 rounded-xl px-4 py-1 mx-2 w-full h-full scale-90 transition-all" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">search</span>
+<span class="font-label-sm text-label-sm">Search</span>
+</a>
+</nav>
+</body></html>

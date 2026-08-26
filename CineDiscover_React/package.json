@@ -1,0 +1,13 @@
+{
+  "name": "cinediscover",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "frontend:dev": "npm --prefix frontend run dev",
+    "frontend:build": "npm --prefix frontend run build",
+    "frontend:test": "npm --prefix frontend run test",
+    "backend:dev": "uvicorn app.main:app --app-dir backend --reload --port 8000",
+    "backend:test": "python -m pytest backend/tests",
+    "test": "npm run frontend:test && npm run backend:test"
+  }
+}

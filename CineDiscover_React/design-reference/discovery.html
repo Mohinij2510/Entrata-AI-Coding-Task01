@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CineDiscover - Home</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary-fixed": "#ffddb8",
+                      "primary-fixed": "#e1e0ff",
+                      "primary-container": "#8083ff",
+                      "tertiary": "#ffb783",
+                      "outline": "#908fa0",
+                      "error": "#ffb4ab",
+                      "tertiary-fixed-dim": "#ffb783",
+                      "primary": "#c0c1ff",
+                      "tertiary-container": "#d97721",
+                      "surface-container-lowest": "#010f1f",
+                      "primary-fixed-dim": "#c0c1ff",
+                      "surface": "#051424",
+                      "on-primary-fixed-variant": "#2f2ebe",
+                      "on-surface": "#d4e4fa",
+                      "surface-container-high": "#1c2b3c",
+                      "surface-tint": "#c0c1ff",
+                      "on-primary": "#1000a9",
+                      "secondary-fixed-dim": "#ffb95f",
+                      "on-tertiary-fixed": "#301400",
+                      "on-secondary": "#472a00",
+                      "on-primary-fixed": "#07006c",
+                      "error-container": "#93000a",
+                      "surface-dim": "#051424",
+                      "on-surface-variant": "#c7c4d7",
+                      "on-tertiary-fixed-variant": "#703700",
+                      "on-secondary-fixed-variant": "#653e00",
+                      "on-error-container": "#ffdad6",
+                      "on-tertiary-container": "#452000",
+                      "on-error": "#690005",
+                      "inverse-on-surface": "#233143",
+                      "surface-container": "#122131",
+                      "secondary-container": "#ee9800",
+                      "on-background": "#d4e4fa",
+                      "on-secondary-container": "#5b3800",
+                      "secondary": "#ffb95f",
+                      "inverse-surface": "#d4e4fa",
+                      "on-secondary-fixed": "#2a1700",
+                      "on-tertiary": "#4f2500",
+                      "outline-variant": "#464554",
+                      "surface-bright": "#2c3a4c",
+                      "surface-container-low": "#0d1c2d",
+                      "tertiary-fixed": "#ffdcc5",
+                      "surface-container-highest": "#273647",
+                      "background": "#051424",
+                      "on-primary-container": "#0d0096",
+                      "inverse-primary": "#494bd6",
+                      "surface-variant": "#273647"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "stack-lg": "32px",
+                      "margin-mobile": "20px",
+                      "gutter": "24px",
+                      "stack-sm": "8px",
+                      "margin-desktop": "64px",
+                      "stack-md": "16px",
+                      "container-max": "1440px"
+              },
+              "fontFamily": {
+                      "label-sm": ["Inter"],
+                      "headline-sm": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "display-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "label-md": ["Inter"],
+                      "display-lg-mobile": ["Inter"]
+              },
+              "fontSize": {
+                      "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                      "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "800"}]
+              }
+            }
+          }
+        }
+      </script>
+<style>
+        body {
+            background-color: #0F172A;
+            color: #d4e4fa;
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .movie-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+        .pb-safe {
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen pb-24 font-body-md text-body-md overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop h-20 bg-surface/80 backdrop-blur-xl border-b border-white/10 shadow-2xl transition-all duration-300">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary dark:text-primary text-3xl font-headline-md">movie_filter</span>
+<h1 class="font-display-lg-mobile text-display-lg-mobile tracking-tighter text-primary dark:text-primary leading-none mt-1">CineDiscover</h1>
+</div>
+<div class="hidden md:flex gap-8">
+<a class="text-primary font-bold border-b-2 border-primary pb-1 hover:text-primary transition-colors duration-300" href="#">Discover</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors duration-300" href="#">Popular</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors duration-300" href="#">Search</a>
+</div>
+<div class="flex items-center">
+<div class="w-10 h-10 rounded-full bg-surface-container-high border border-outline-variant overflow-hidden flex items-center justify-center cursor-pointer hover:scale-95 transition-transform">
+<span class="material-symbols-outlined text-on-surface">person</span>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="pt-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<!-- Hero Section -->
+<section class="mt-stack-lg mb-stack-lg flex flex-col items-center text-center relative z-10">
+<!-- Subtle background glow -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] bg-primary/20 rounded-full blur-[100px] -z-10 pointer-events-none"></div>
+<h2 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg mb-stack-sm text-on-surface drop-shadow-lg max-w-3xl">Discover your next favorite movie</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-stack-lg max-w-2xl">Search thousands of movies and explore their stories, ratings, and genres.</p>
+<!-- Search Bar -->
+<div class="w-full max-w-xl relative group">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline-variant group-focus-within:text-primary transition-colors">search</span>
+</div>
+<input class="w-full pl-12 pr-4 py-4 bg-surface-container rounded-xl border border-outline-variant text-on-surface placeholder:text-outline-variant focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all shadow-lg font-body-md text-body-md" placeholder="Search movies by title..." type="text"/>
+<div class="absolute inset-y-0 right-0 pr-4 flex items-center">
+<button class="bg-primary-container text-on-primary-container rounded-lg px-4 py-1.5 font-label-md text-label-md hover:bg-primary transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-surface focus:ring-primary">Search</button>
+</div>
+</div>
+<p class="font-label-sm text-label-sm text-outline mt-stack-sm">Try searching for a movie like Inception, Interstellar, or The Dark Knight.</p>
+</section>
+<!-- Popular Movies Grid -->
+<section class="mt-stack-lg">
+<div class="flex items-center justify-between mb-stack-md">
+<h3 class="font-headline-md text-headline-md text-on-surface">Popular Movies</h3>
+<a class="font-label-md text-label-md text-primary hover:underline flex items-center gap-1" href="#">See all <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-gutter">
+<!-- Movie Card 1 -->
+<article class="movie-card glass-card rounded-xl overflow-hidden flex flex-col group cursor-pointer transition-all duration-300">
+<div class="relative aspect-[2/3] overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out" data-alt="A highly detailed cinematic movie poster for a mind-bending sci-fi thriller. The scene shows a surreal cityscape folding in on itself against a twilight sky. Deep blues and vibrant orange highlights create a stark, dramatic contrast. The lighting is moody and intense, emphasizing the architectural impossible structures. The overall aesthetic is dark, high-end, and visually arresting, matching a premium glassmorphic UI." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYa5FU6HRM3as07v-sNX5MPJ_Hxfm96o5hqLD1Fe4pTMUhOR3y3oyc7MGK-_s1deETocto1E_Oj0Dl5-DeCx__g6gubq-B2UDSKR5me3CgFfDdVjm-egaI5zbDqAAS5tWH8A0VlAgNlGMIc-c_dW_JxnYX6wFNMO-MIOrmfBMORGs53UXSyQpBkankECkK9JpQ6V0BbB968BAPYjxVcY8tjuduux7OHWf9H9vGOp_FOOHI9Sq7HHpBIw"/>
+<div class="absolute top-2 right-2 bg-black/40 backdrop-blur-md rounded px-2 py-1 flex items-center gap-1 border border-white/10">
+<span class="material-symbols-outlined text-[#F59E0B] text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm text-white">8.8</span>
+</div>
+<div class="absolute bottom-0 left-0 w-full p-3 bg-gradient-to-t from-surface-container-lowest to-transparent">
+<div class="flex flex-wrap gap-1 mb-1">
+<span class="bg-surface-variant/80 backdrop-blur px-2 py-0.5 rounded font-label-sm text-[10px] text-on-surface">Sci-Fi</span>
+</div>
+</div>
+</div>
+<div class="p-3 flex-1 flex flex-col">
+<h4 class="font-headline-sm text-headline-sm text-on-surface line-clamp-1 mt-1">Inception</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">2010</p>
+</div>
+</article>
+<!-- Movie Card 2 -->
+<article class="movie-card glass-card rounded-xl overflow-hidden flex flex-col group cursor-pointer transition-all duration-300">
+<div class="relative aspect-[2/3] overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out" data-alt="A stunning, high-resolution movie poster for an epic space exploration film. An astronaut floats in the vast darkness of space, tethered to a sleek spacecraft, with a glowing, massive wormhole swirling in the background. The color palette features deep blacks, stark whites, and vivid indigo nebulas. The lighting is cinematic, highlighting the intricate details of the spacesuit. The mood is awe-inspiring and lonely, fitting a premium dark mode design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuACb21CZRsAwW-pfPJwu2RVW_bLd8GDZ7mgzUKKtaSAvLpAL4k0X0nSvNQpEXB4Ujat3XqIaHp0WOB0u3wL4ZbY04TUWVlYMcGeJ8wxTomKAGPPjjbZGgvDojoruep3GyQeRPYi_N9x60wqf3poYlSlvE18DkAMKohQiyfHtIi67bV9ZCPgFtf4bKB95775H7bpNhklBT76muc_cmso6rlU1SbrECwIMFDBs-qLJiWtstuSzqzVVqvRDQ"/>
+<div class="absolute top-2 right-2 bg-black/40 backdrop-blur-md rounded px-2 py-1 flex items-center gap-1 border border-white/10">
+<span class="material-symbols-outlined text-[#F59E0B] text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm text-white">8.6</span>
+</div>
+<div class="absolute bottom-0 left-0 w-full p-3 bg-gradient-to-t from-surface-container-lowest to-transparent">
+<div class="flex flex-wrap gap-1 mb-1">
+<span class="bg-surface-variant/80 backdrop-blur px-2 py-0.5 rounded font-label-sm text-[10px] text-on-surface">Sci-Fi</span>
+<span class="bg-surface-variant/80 backdrop-blur px-2 py-0.5 rounded font-label-sm text-[10px] text-on-surface">Drama</span>
+</div>
+</div>
+</div>
+<div class="p-3 flex-1 flex flex-col">
+<h4 class="font-headline-sm text-headline-sm text-on-surface line-clamp-1 mt-1">Interstellar</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">2014</p>
+</div>
+</article>
+<!-- Movie Card 3 -->
+<article class="movie-card glass-card rounded-xl overflow-hidden flex flex-col group cursor-pointer transition-all duration-300 hidden md:flex">
+<div class="relative aspect-[2/3] overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out" data-alt="A gritty, hyper-realistic movie poster for a dark superhero crime thriller. A shadowed figure in a tactical cape stands atop a gargoyle overlooking a neon-lit, rain-slicked city at night. The color palette is dominated by deep grays, blacks, and piercing amber streetlights. The lighting is high-contrast chiaroscuro, creating a tense, brooding atmosphere. The aesthetic is sleek, modern, and perfectly suited for a high-end cinematic UI." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1zzdBB1IEYYHDSVUuFRarpY6KdbeUgcB3OFbBOXnpd9Y_B9ay9PH7jGeo-uRxWS4g2o5utr9FOFf-IYkopiIp73iacOsAHXx0TRLTcfCYUN6AHMrT1l_hUgEFF3T8puKdJV2AoezKIRSPJ6Eqj26FSVBoVMwaUZRtaAcElYtbVTsfNsW2ggM3HfZgi99VKz2OFzG13EZIo5yR-QIBR5rH-eNLkAVFNHS5RFjKGP3S1o4FLDSu6LKK7g"/>
+<div class="absolute top-2 right-2 bg-black/40 backdrop-blur-md rounded px-2 py-1 flex items-center gap-1 border border-white/10">
+<span class="material-symbols-outlined text-[#F59E0B] text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm text-white">9.0</span>
+</div>
+<div class="absolute bottom-0 left-0 w-full p-3 bg-gradient-to-t from-surface-container-lowest to-transparent">
+<div class="flex flex-wrap gap-1 mb-1">
+<span class="bg-surface-variant/80 backdrop-blur px-2 py-0.5 rounded font-label-sm text-[10px] text-on-surface">Action</span>
+</div>
+</div>
+</div>
+<div class="p-3 flex-1 flex flex-col">
+<h4 class="font-headline-sm text-headline-sm text-on-surface line-clamp-1 mt-1">The Dark Knight</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">2008</p>
+</div>
+</article>
+<!-- Movie Card 4 -->
+<article class="movie-card glass-card rounded-xl overflow-hidden flex flex-col group cursor-pointer transition-all duration-300 hidden md:flex">
+<div class="relative aspect-[2/3] overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out" data-alt="A sleek, cyberpunk-inspired movie poster. The image features cascading streams of glowing green digital code overlaid on a dark, rainy urban alleyway with a solitary figure in a long leather coat. The lighting is harsh and neon-driven, casting stark shadows. The overall mood is cool, technological, and slightly dystopian. The visual style is highly polished, fitting a premium dark-themed application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB49078iMumDtsl3H8l3ctKRGTzvgjmiFlqf5mT_J-inMG5thYSLdPJZAXaaEm7w7fYOBe3Jtm7dIP7GnBQSdr0KFEobk5etcT6v5kIJIjmAWH9pJaL4I8D2A272dt2anSHIZFQWsCueXjdiHOvWzcW1g_RBTN1YoOnqvmNf0J9dRI2kcCU-oMjMBuc3omcvfrE7NR4yB3eOLqZE6UAnJvZd1iTZ9zs25tFUFt3_2iyuC9gZcdtF4Xvmg"/>
+<div class="absolute top-2 right-2 bg-black/40 backdrop-blur-md rounded px-2 py-1 flex items-center gap-1 border border-white/10">
+<span class="material-symbols-outlined text-[#F59E0B] text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm text-white">8.7</span>
+</div>
+<div class="absolute bottom-0 left-0 w-full p-3 bg-gradient-to-t from-surface-container-lowest to-transparent">
+<div class="flex flex-wrap gap-1 mb-1">
+<span class="bg-surface-variant/80 backdrop-blur px-2 py-0.5 rounded font-label-sm text-[10px] text-on-surface">Sci-Fi</span>
+</div>
+</div>
+</div>
+<div class="p-3 flex-1 flex flex-col">
+<h4 class="font-headline-sm text-headline-sm text-on-surface line-clamp-1 mt-1">The Matrix</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">1999</p>
+</div>
+</article>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center h-16 md:hidden pb-safe bg-surface-container/90 backdrop-blur-md border-t border-outline-variant shadow-2xl">
+<!-- Discover (Active) -->
+<a class="flex flex-col items-center justify-center text-primary font-bold bg-primary-container/20 rounded-xl px-4 py-1 scale-90 transition-all font-label-sm text-label-sm hover:bg-white/5" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">explore</span>
+<span>Discover</span>
+</a>
+<!-- Popular -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant font-label-sm text-label-sm hover:bg-white/5 px-4 py-1 rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined mb-1">trending_up</span>
+<span>Popular</span>
+</a>
+<!-- Search -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant font-label-sm text-label-sm hover:bg-white/5 px-4 py-1 rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined mb-1">search</span>
+<span>Search</span>
+</a>
+</nav>
+</body></html>
